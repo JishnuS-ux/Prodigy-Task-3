@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #0b0f12;
+    color: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.game-container {
+    text-align: center;
+    background: #141a1f;
+    padding: 3.5rem 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+    width: 100%;
+    max-width: 420px;
+    transition: transform 0.3s ease;
+}
+
+.game-container.winner-shake {
+    animation: victoryCardShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 10px;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    padding-left: 10px;
+}
+
+.status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #94a3b8;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+}
+
+.score-card {
+    flex: 1;
+    background: #1e252b;
+    padding: 0.85rem 0.5rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.score-card .label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #64748b;
+}
+
+.score-card .val {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 3rem;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #1e252b;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.4rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+.cell:hover {
+    background: #252e36;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Premium Electric Crimson for X */
+.cell.x {
+    color: #ff3344;
+    font-weight: 300;
+    text-shadow: 0 0 20px rgba(255, 51, 68, 0.2);
+}
+
+/* Premium Emerald Jade for O */
+.cell.o {
+    color: #10b981;
+    font-weight: 300;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+/* Fade out non-winning cells */
+.cell.won {
+    background: #141a1f;
+    border-color: rgba(255, 255, 255, 0.01);
+    opacity: 0.2;
+    transform: scale(0.95);
+}
+
+/* Elite Win Highlight & Infinite Pulse Animation */
+.cell.won.x, .cell.won.o {
+    opacity: 1;
+    transform: scale(1.04);
+    animation: luxuryPulse 2s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cell.won.x {
+    background: rgba(255, 51, 68, 0.06);
+    border-color: #ff3344;
+    box-shadow: 0 0 25px rgba(255, 51, 68, 0.25);
+}
+
+.cell.won.o {
+    background: rgba(16, 185, 129, 0.06);
+    border-color: #10b981;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+}
+
+.btn-reset {
+    width: 100%;
+    padding: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn-reset:hover {
+    background: #ffffff;
+    color: #0b0f12;
+    border-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.btn-reset:active {
+    transform: scale(0.98);
+}
+
+@keyframes luxuryPulse {
+    0% { transform: scale(1.02); filter: brightness(1); }
+    100% { transform: scale(1.06); filter: brightness(1.2); }
+}
+
+@keyframes victoryCardShake {
+    10%, 90% { transform: translate3d(-1px, 0, 0) rotate(-0.5deg); }
+    20%, 80% { transform: translate3d(2px, 0, 0) rotate(1deg); }
+    30%, 50%, 70% { transform: translate3d(-3px, 0, 0) rotate(-1deg); }
+    40%, 60% { transform: translate3d(3px, 0, 0) rotate(1deg); }
+}
